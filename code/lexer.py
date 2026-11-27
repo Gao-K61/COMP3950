@@ -88,6 +88,11 @@ class Lexer:
                    strict_integer_range)
 
     @property
+    def position(self):
+        """Physical (line, column) of the next character, including at EOF."""
+        return self._line, self._column
+
+    @property
     def reference_line(self) -> int:
         """Line number used by the supplied lexer output files."""
         return self._line - self._reference_line_offset
